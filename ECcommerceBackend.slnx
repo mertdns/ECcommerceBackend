@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ECcommerceBackend.DataAccess/ECommerceBackend.DataAccess.csproj" />
+  <Project Path="ECcommerceBackend.Entites/ECommerceBackend.Entites.csproj" />
+  <Project Path="ECommerceBackend.API/ECommerceBackend.API.csproj" />
+  <Project Path="ECommerceBackend.Business/ECommerceBackend.Business.csproj" />
+  <Project Path="ECommerceBackend.DTO/ECommerceBackend.DTO.csproj" />
+</Solution>
