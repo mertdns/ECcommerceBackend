@@ -13,7 +13,7 @@ namespace ECommerceBackend.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductsController(ProductService _service, IMapper _mapper, ProductRepository _productRepository) : ControllerBase
+    public class ProductsController(IProductService _service, IMapper _mapper, ProductRepository _productRepository) : ControllerBase
     {
         [HttpGet]
         public async Task<ActionResult<List<SelectProduct>>> GetAll()

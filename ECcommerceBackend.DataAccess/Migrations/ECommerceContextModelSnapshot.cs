@@ -41,7 +41,8 @@ namespace ECommerceBackend.DataAccess.Migrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Carts");
                 });
@@ -248,6 +249,11 @@ namespace ECommerceBackend.DataAccess.Migrations
                     b.Property<DateTime?>("RefreshTokenExpire")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
                     b.Property<string>("Surname")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -337,7 +343,7 @@ namespace ECommerceBackend.DataAccess.Migrations
                         .IsRequired();
 
                     b.HasOne("ECcommerceBackend.Entites.Models.Product", "Product")
-                        .WithMany()
+                        .WithMany("CartItems")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -413,6 +419,8 @@ namespace ECommerceBackend.DataAccess.Migrations
 
             modelBuilder.Entity("ECcommerceBackend.Entites.Models.Product", b =>
                 {
+                    b.Navigation("CartItems");
+
                     b.Navigation("OrderItems");
                 });
 

@@ -10,7 +10,7 @@ namespace ECommerceBackend.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UsersController(UserService _service , IMapper _mapper) : ControllerBase
+    public class UsersController(IUserService _service , IMapper _mapper) : ControllerBase
     {
         [HttpGet]
         public async Task<ActionResult<List<User>>> GetAll()

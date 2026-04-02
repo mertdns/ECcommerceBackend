@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ECommerceBackend.Business.Abstract
 {
-    public interface IProductService
+    public interface IProductService : IGenericService<Product>
     {
         Task<List<SelectProduct>> SGetProductsWithCategory();
         Task<Product> AddProduct(Product entity);

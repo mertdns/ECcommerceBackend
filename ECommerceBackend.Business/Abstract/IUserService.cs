@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ECommerceBackend.Business.Abstract
 {
-    public interface IUserService
+    public interface IUserService : IGenericService<User>
     {
         Task<bool> SUserExistsAsync(string userIdOrEmail);
         Task<User> SValidateUserAsync(string email, string password);

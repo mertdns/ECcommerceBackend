@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ECommerceBackend.DataAccess.Repositories
 {
-    public interface IUserRepository
+    public interface IUserRepository : IGenericRepository<User>
     {
         Task<bool> UserExistsAsync(string userIdOrEmail);
         Task<User> ValidateUserAsync(string email, string password);

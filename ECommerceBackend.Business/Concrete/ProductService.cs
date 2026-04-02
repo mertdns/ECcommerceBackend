@@ -13,8 +13,8 @@ namespace ECommerceBackend.Business.Concrete
 {
     public class ProductService : GenericService<Product> , IProductService
     {
-        private readonly ProductRepository _productRepository;
-        public ProductService(IGenericRepository<Product> _data , ProductRepository productRepository) : base(_data)
+        private readonly IProductRepository _productRepository;
+        public ProductService(IGenericRepository<Product> _data , IProductRepository productRepository) : base(_data)
         {
             _productRepository = productRepository;
         }

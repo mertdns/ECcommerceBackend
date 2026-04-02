@@ -24,5 +24,10 @@ namespace ECcommerceBackend.DataAccess.Context
         public DbSet<CartItem> CartItems { get; set; }
         public DbSet<Cart> Carts { get; set; }
         public DbSet<Seller> Sellers { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Cart>().HasIndex(x => x.UserId).IsUnique();
+        }
     }
 }

@@ -19,6 +19,7 @@ namespace ECcommerceBackend.Entites.Models
         public Seller Seller { get; set; }
         public int SellerId { get; set; }
         public List<OrderItem> OrderItems { get; set; }
+        public List<CartItem> CartItems { get; set; }
 
     }
 }

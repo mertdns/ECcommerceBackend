@@ -1,4 +1,5 @@
-﻿using ECommerceBackend.Business.Concrete;
+﻿using ECommerceBackend.Business.Abstract;
+using ECommerceBackend.Business.Concrete;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity.Data;
@@ -8,7 +9,7 @@ namespace ECommerceBackend.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthController(JwtService _jwtService , UserService _userService) : ControllerBase
+    public class AuthController(IJwtService _jwtService , IUserService _userService) : ControllerBase
     {
         [HttpPost]
         [AllowAnonymous] //doğrulama gerekmez
@@ -19,7 +20,7 @@ namespace ECommerceBackend.API.Controllers
             if (isExists)
             {
                 var user = await _userService.SValidateUserAsync(request.Email , request.Password);
-                var token = _jwtService.GenerateToken(user.ID.ToString() , user.Name);
+                var token = _jwtService.GenerateToken(user.ID);
                 return Ok(new { token });
             }
 

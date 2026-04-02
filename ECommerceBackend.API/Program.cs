@@ -16,7 +16,6 @@ builder.Services.AddControllers().AddJsonOptions(opt => opt.JsonSerializerOption
 
 //jwt için gerekli
 builder.Services.AddAuthorization();
-builder.Services.AddSingleton<JwtService>();
 
 var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]);
 
@@ -42,12 +41,16 @@ builder.Services.AddDbContext<ECommerceContext>(opt =>
 {
     opt.UseSqlServer(builder.Configuration.GetConnectionString("ConnectionString"));
 });
-builder.Services.AddScoped(typeof(IGenericRepository<>) , typeof(GenericRepository<>));
+
+builder.Services.AddScoped(typeof(IJwtService) , typeof(JwtService));
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
-builder.Services.AddScoped<ProductRepository>();
-builder.Services.AddScoped<UserRepository>();
-builder.Services.AddScoped<ProductService>();
-builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped(typeof(IProductRepository), typeof(ProductRepository));
+builder.Services.AddScoped(typeof(IUserRepository), typeof(UserRepository));
+builder.Services.AddScoped(typeof(ICartRepository), typeof(CartRepository));
+builder.Services.AddScoped(typeof(IProductService), typeof(ProductService));
+builder.Services.AddScoped(typeof(IUserService), typeof(UserService));
+builder.Services.AddScoped(typeof(ICartService), typeof(CartService));
 builder.Services.AddCors(cor => cor.AddPolicy("_MyPolicy" , plc => plc.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin()));
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 

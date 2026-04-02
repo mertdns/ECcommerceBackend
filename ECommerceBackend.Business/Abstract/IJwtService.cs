@@ -8,6 +8,6 @@ namespace ECommerceBackend.Business.Abstract
 {
     public interface IJwtService
     {
-        string GenerateToken(string userid, string name);
+        Task<string> GenerateToken(int userid);
     }
 }

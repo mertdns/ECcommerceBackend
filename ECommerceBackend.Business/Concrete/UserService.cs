@@ -13,9 +13,9 @@ namespace ECommerceBackend.Business.Concrete
 {
     public class UserService  : GenericService<User> , IUserService
     {
-        private readonly UserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
 
-        public UserService(IGenericRepository<User> _data , UserRepository userRepository) : base(_data)
+        public UserService(IGenericRepository<User> _data , IUserRepository userRepository) : base(_data)
         {
             _userRepository = userRepository;
         }
